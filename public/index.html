@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35">
+  <title>PayTrack | PayTrack HR Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">P</span>
+        <div class="brand-copy">
+          <b>PayTrack</b>
+          <small>HR SOLUTIONS</small>
+        </div>
+      </div>
+
+      <div class="side-label">MAIN MENU</div>
+      <button class="nav active" data-view="overview"><span class="nav-icon">⌂</span><span>Overview</span></button>
+      <button class="nav" data-view="employees" id="navEmployees"><span class="nav-icon">♙</span><span>Employees</span></button>
+      <button class="nav" data-view="attendance"><span class="nav-icon">◷</span><span>Attendance</span></button>
+      <button class="nav" data-view="payroll"><span class="nav-icon">▤</span><span>Payroll &amp; payslips</span></button>
+      <button class="nav" data-view="late" id="navLate"><span class="nav-icon">↗</span><span>Late marks</span></button>
+
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <b>People first.</b>
+        <p>One workspace for your workforce and payroll.</p>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="avatar">HR</div>
+        <div class="user-meta"><b id="userEmail">Guest</b><small id="userRole">Not signed in</small></div>
+        <button id="logout" class="logout" title="Sign out" aria-label="Sign out">↪</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">PAYTRACK HR SOLUTIONS <span class="eyebrow-separator">/</span> WORKSPACE</span>
+          <h1 id="pageTitle">Overview</h1>
+          <p class="top-subtitle">A clearer view of your people, attendance and payroll.</p>
+        </div>
+        <div class="top-right">
+          <div class="system-status"><span class="live-dot"></span><span>System online</span></div>
+          <div class="date-chip"><span class="date-icon">▦</span><span id="today"></span></div>
+        </div>
+      </header>
+
+      <section id="loginPanel" class="login-wrap">
+        <div class="login-intro">
+          <span class="intro-kicker">WELCOME TO PAYTRACK</span>
+          <h2>People operations,<br><em>made simpler.</em></h2>
+          <p>Manage your workforce, track attendance and keep payroll organised in one secure workspace.</p>
+          <div class="intro-points"><span>✓ Employee records</span><span>✓ Attendance insights</span><span>✓ Monthly payroll</span></div>
+          <div class="intro-company">PAYTRACK HR SOLUTIONS <span>·</span> WORKFORCE MANAGEMENT</div>
+        </div>
+        <div class="login-card">
+          <div class="login-icon">P</div>
+          <span class="eyebrow">YOUR WORKSPACE AWAITS</span>
+          <h2>Sign in</h2>
+          <p>Enter your account details to continue.</p>
+          <form id="loginForm">
+            <label>Email address</label>
+            <input name="email" type="email" placeholder="admin@paytrack.local" autocomplete="username" required>
+            <label>Password</label>
+            <input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button class="primary full">Sign in <span>→</span></button>
+          </form>
+          <div class="demo-hint"><b>Demo credentials</b><br>HR/Admin: admin@paytrack.local / Admin@123<br>Employee: emp1@paytrack.local / Employee@123</div>
+          <div id="loginError" class="error"></div>
+        </div>
+      </section>
+
+      <section id="content" hidden>
+        <div id="stats" class="stats"></div>
+        <div class="panel">
+          <div class="panel-head">
+            <div><span class="eyebrow">YOUR BUSINESS AT A GLANCE</span><h2 id="panelTitle">Workforce snapshot</h2></div>
+            <div id="panelActions"></div>
+          </div>
+          <div id="panelBody" class="table-wrap"></div>
+        </div>
+        <div class="footnote"><span>©</span> PayTrack HR Solutions · Academic demonstration system · Payroll tax slab is illustrative only.</div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
